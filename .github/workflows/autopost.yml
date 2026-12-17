@@ -1,0 +1,38 @@
+name: autopost-berita
+on:
+  schedule: # 6x sehari (UTC) = 07, 09, 12, 15, 18, 20 WIB; tiap run maks 1 postingan
+    - cron: '0 0,2,5,8,11,13 * * *'
+  workflow_dispatch:
+    inputs:
+      mode: { description: 'draft atau live', default: 'draft' }
+permissions:
+  contents: write
+  models: read
+concurrency: autopost
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      POST_MODE: ${{ inputs.mode || vars.POST_MODE || 'draft' }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
+      UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+      PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Buat kartu
+        run: node run.mjs
+      - name: Simpan kartu (agar punya URL publik)
+        run: |
+          git config user.name "usahamudah-bot"; git config user.email "bot@users.noreply.github.com"
+          git add posts data/posted.json; git diff --cached --quiet || (git commit -m "kartu baru" && git push)
+      - name: Posting ke Instagram (hanya live)
+        run: node publish.mjs
+      - name: Simpan status
+        run: |
+          git add data/posted.json; git diff --cached --quiet || (git commit -m "status posting" && git push)
