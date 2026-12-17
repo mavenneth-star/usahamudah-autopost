@@ -26,6 +26,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      - name: Pasang ImageMagick (konversi JPEG)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
       - name: Buat kartu
         run: node run.mjs
       - name: Simpan kartu (agar punya URL publik)
