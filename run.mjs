@@ -39,11 +39,16 @@ async function rewrite(c) {
   const user = `Judul: ${c.title}\nRingkasan: ${c.summary}\nSumber: ${c.source}`;
   if (process.env.GEMINI_API_KEY) {
     const model = process.env.GEMINI_MODEL || 'gemini-3.5-flash-lite';
-    const g = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
-      method: 'POST', headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json' },
-      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: user }] }],
-        generationConfig: { responseMimeType: 'application/json', temperature: 0.7 } }) });
-    const gt = await g.text();
+    let g, gt;
+    for (let t = 0; t < 4; t++) {
+      g = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+        method: 'POST', headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json' },
+        body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: user }] }],
+          generationConfig: { responseMimeType: 'application/json', temperature: 0.7 } }) });
+      gt = await g.text();
+      if (g.status !== 503 && g.status !== 429) break;
+      await new Promise((r) => setTimeout(r, 8000 * (t + 1)));
+    }
     if (!g.ok) throw new Error('Gemini ' + g.status + ' ' + gt.slice(0, 300));
     return JSON.parse(JSON.parse(gt).candidates[0].content.parts[0].text);
   }
