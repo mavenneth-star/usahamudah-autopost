@@ -42,8 +42,10 @@ async function rewrite(c) {
     body: JSON.stringify({ model: 'openai/gpt-4o-mini', temperature: 0.7, response_format: { type: 'json_object' },
       messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: `Judul: ${c.title}\nRingkasan: ${c.summary}\nSumber: ${c.source}` }] }),
   });
-  if (!r.ok) throw new Error('LLM ' + r.status + ' ' + (await r.text()).slice(0, 200));
-  return JSON.parse((await r.json()).choices[0].message.content);
+  const txt = await r.text();
+  if (!r.ok) throw new Error('LLM ' + r.status + ' ' + txt.slice(0, 300));
+  let j; try { j = JSON.parse(txt); } catch { throw new Error('LLM balasan bukan JSON [' + r.status + ' ' + r.headers.get('content-type') + ']: ' + txt.slice(0, 300)); }
+  return JSON.parse(j.choices[0].message.content);
 }
 
 const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
