@@ -1,0 +1,82 @@
+[
+ {
+  "match": "Jaga Rupiah dan Inflasi, BI",
+  "tag": "MONETER",
+  "headline": "Bunga acuan BI naik lagi ke *6,25%*, demi menahan rupiah dan harga",
+  "poin": "Bank Indonesia menaikkan BI-Rate jadi 6,25% pada Desember 2026 untuk menjaga rupiah dan inflasi. Buat pemilik usaha: bunga pinjaman bisa ikut terpengaruh, jadi cek lagi rencana kredit.",
+  "foto": [
+   "Gedung Bank Indonesia",
+   "Bank Indonesia building Jakarta"
+  ],
+  "big": "6,25%",
+  "bigLabel": "BI-Rate Desember 2026"
+ },
+ {
+  "match": "Maman Kejar Marketplace",
+  "tag": "UMKM",
+  "headline": "*Marketplace Merah Putih* untuk UMKM dikebut, ditargetkan buka 2027",
+  "poin": "Menteri UMKM Maman Abdurrahman menargetkan platform Marketplace Merah Putih mulai beroperasi tahun depan.",
+  "foto": [
+   "traditional market Indonesia",
+   "Pasar tradisional Indonesia"
+  ]
+ },
+ {
+  "match": "89,8% Aduan Konsumen",
+  "tag": "BELANJA ONLINE",
+  "headline": "Hampir *9 dari 10* aduan konsumen berasal dari belanja online",
+  "poin": "Data Kemendag 2026: keluhan terbanyak soal barang tidak sesuai dan masalah paylater. Pelajaran buat penjual: deskripsi produk yang jujur itu penting.",
+  "foto": [
+   "Gojek driver Jakarta",
+   "motorcycle delivery Indonesia",
+   "ojek online courier",
+   "packages delivery"
+  ]
+ },
+ {
+  "match": "Bantuan Subsidi Upah Rp 600",
+  "tag": "PAJAK",
+  "headline": "Subsidi upah *Rp600 ribu* aman, tidak dipotong PPh 21",
+  "poin": "Dirjen Pajak memastikan BSU termasuk bantuan yang dikecualikan dari objek pajak.",
+  "foto": [
+   "Indonesian rupiah banknotes",
+   "rupiah",
+   "Indonesian money",
+   "banknotes"
+  ],
+  "big": "Rp600 ribu",
+  "bigLabel": "Bantuan subsidi upah"
+ },
+ {
+  "match": "Transaksi QRIS RI Melesat",
+  "tag": "PEMBAYARAN DIGITAL",
+  "headline": "Transaksi *QRIS naik hampir 70%* dalam setahun, penggunanya 73 juta",
+  "poin": "Bank Indonesia mencatat transaksi QRIS pada November 2026 tumbuh sekitar 69,7% secara tahunan. Sudah waktunya warung dan toko punya QRIS.",
+  "foto": [
+   "intitle:Food cart with QRIS on window",
+   "QRIS payment terminal"
+  ]
+ },
+ {
+  "match": "Amendemen Perjanjian Dagang",
+  "tag": "PERDAGANGAN",
+  "headline": "RI dan AS merevisi *kesepakatan dagang*, sektor padat karya dijaga",
+  "poin": "Indonesia menandatangani amendemen perjanjian perdagangan resiprokal dengan AS yang disebut memperkuat akses pasar ekspor.",
+  "foto": [
+   "Tanjung Priok",
+   "Jakarta port container",
+   "handshake business",
+   "container terminal"
+  ]
+ },
+ {
+  "match": "Ekspor RI diproyeksi naik",
+  "tag": "EKSPOR",
+  "headline": "Ekspor Indonesia diramal tumbuh *4,8%* jadi US$319 miliar di 2027",
+  "poin": "Proyeksi dari LPEI (Indonesia Eximbank) untuk kinerja ekspor nasional tahun depan.",
+  "foto": [
+   "container ship port",
+   "Tanjung Priok"
+  ]
+ }
+]
