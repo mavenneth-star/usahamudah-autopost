@@ -36,11 +36,22 @@ async function rewrite(c) {
   if (process.env.FIXTURE) {
     const f = J('data/fixture-contoh.json', []).find((r) => c.title.includes(r.match)); return f ? { relevan: true, mode: f.big ? 'grafis' : 'foto', ...f } : null;
   }
-  if (!process.env.GITHUB_TOKEN) throw new Error('GITHUB_TOKEN kosong (GitHub Models)');
+  const user = `Judul: ${c.title}\nRingkasan: ${c.summary}\nSumber: ${c.source}`;
+  if (process.env.GEMINI_API_KEY) {
+    const model = process.env.GEMINI_MODEL || 'gemini-2.5-flash';
+    const g = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`, {
+      method: 'POST', headers: { 'x-goog-api-key': process.env.GEMINI_API_KEY, 'content-type': 'application/json' },
+      body: JSON.stringify({ systemInstruction: { parts: [{ text: SYSTEM }] }, contents: [{ role: 'user', parts: [{ text: user }] }],
+        generationConfig: { responseMimeType: 'application/json', temperature: 0.7 } }) });
+    const gt = await g.text();
+    if (!g.ok) throw new Error('Gemini ' + g.status + ' ' + gt.slice(0, 300));
+    return JSON.parse(JSON.parse(gt).candidates[0].content.parts[0].text);
+  }
+  if (!process.env.GITHUB_TOKEN) throw new Error('Tidak ada GEMINI_API_KEY maupun GITHUB_TOKEN');
   const r = await fetch('https://models.github.ai/inference/chat/completions', {
     method: 'POST', headers: { Authorization: `Bearer ${process.env.GITHUB_TOKEN}`, 'content-type': 'application/json' },
     body: JSON.stringify({ model: 'openai/gpt-4o-mini', temperature: 0.7, response_format: { type: 'json_object' },
-      messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: `Judul: ${c.title}\nRingkasan: ${c.summary}\nSumber: ${c.source}` }] }),
+      messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: user }] }),
   });
   const txt = await r.text();
   if (!r.ok) throw new Error('LLM ' + r.status + ' ' + txt.slice(0, 300));
