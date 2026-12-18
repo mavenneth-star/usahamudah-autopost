@@ -1,0 +1,25 @@
+name: cek-instagram
+on: workflow_dispatch
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      IG_TOKEN: ${{ secrets.IG_TOKEN }}
+      IG_USER_ID: ${{ secrets.IG_USER_ID }}
+    steps:
+      - name: Cek token (hanya membaca, tidak memposting)
+        run: |
+          node -e '
+          (async () => {
+            const G = "https://graph.facebook.com/v21.0";
+            const t = process.env.IG_TOKEN, id = process.env.IG_USER_ID;
+            if (!t || !id) { console.log("IG_TOKEN atau IG_USER_ID kosong"); process.exit(1); }
+            const r = await fetch(`${G}/${id}?fields=username,media_count&access_token=${encodeURIComponent(t)}`);
+            const j = await r.json();
+            console.log(r.status, j.error ? "ERROR: " + j.error.message : JSON.stringify(j));
+            const d = await (await fetch(`${G}/debug_token?input_token=${encodeURIComponent(t)}&access_token=${encodeURIComponent(t)}`)).json();
+            if (d.data) console.log("tipe:", d.data.type, "| berlaku:", d.data.is_valid, "| kedaluwarsa:", d.data.expires_at === 0 ? "tidak pernah" : d.data.expires_at, "| izin:", (d.data.scopes || []).join(","));
+            else console.log("debug_token:", JSON.stringify(d).slice(0, 200));
+            process.exit(r.ok ? 0 : 1);
+          })();'
