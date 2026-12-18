@@ -6,6 +6,7 @@ on:
     inputs:
       mode: { description: 'draft atau live', default: 'draft' }
       cap: { description: 'batas kartu per hari (kosong = 6)', default: '' }
+      per_run: { description: 'kartu per putaran (kosong = 1)', default: '' }
 permissions:
   contents: write
   models: read
@@ -17,6 +18,7 @@ jobs:
     env:
       POST_MODE: ${{ inputs.mode || vars.POST_MODE || 'draft' }}
       DAILY_CAP: ${{ inputs.cap || vars.DAILY_CAP || '6' }}
+      MAX_PER_RUN: ${{ inputs.per_run || '1' }}
       GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
