@@ -29,6 +29,7 @@ const SYSTEM = `Kamu editor akun Instagram "UsahaMudah" (SOP & template untuk UM
 "poin":"2 kalimat untuk caption: ringkas isi berita dengan kata sendiri + 1 saran praktis untuk pemilik usaha. Jangan menyalin kalimat sumber, jangan menambah fakta di luar ringkasan",
 "mode":"foto" atau "grafis" (grafis bila inti berita adalah satu angka/persentase/kebijakan yang sulit difotokan),
 "big":"angka utama untuk kartu grafis, mis. 6,25% (kosong bila mode foto)","bigLabel":"label pendek angka, mis. BI-Rate",
+"ikon":"pilih SATU yang paling mewakili inti berita: uang, naik, turun, toko, belanja, kirim, pajak, bank, orang, ponsel, paket, promo",
 "foto":["3 kata kunci pencarian foto stok, campur Inggris dan Indonesia, konkret dan visual, dari spesifik ke umum"]}
 Hanya JSON.`;
 
@@ -102,7 +103,7 @@ for (const c of fresh.slice(0, 12)) {
       if (hit) credit = hit.credit;
       else mode = 'grafis'; // tanpa foto bebas: kartu grafis (angka besar, atau teks saja bila tidak ada angka)
     }
-    renderCard({ mode, headline: rw.headline, big: rw.big, bigLabel: rw.bigLabel, source: c.source, dateLabel, img, credit }, path.join(root, file));
+    renderCard({ mode, headline: rw.headline, big: rw.big, bigLabel: rw.bigLabel, source: c.source, dateLabel, img, credit, icon: rw.ikon }, path.join(root, file));
     const plain = rw.headline.replace(/\*/g, '');
     const caption = `${plain}\n\n${rw.poin}\n\nSumber berita: ${c.source}\n${c.link}\n${credit}\n\n— UsahaMudah: SOP & template usaha yang mudah.\n#UMKM #BeritaBisnis #UsahaMudah #EkonomiIndonesia #BisnisIndonesia`.slice(0, 2200);
     writeFileSync(path.join(root, file.replace('.jpg', '.txt')), caption);
