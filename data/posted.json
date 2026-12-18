@@ -124,7 +124,8 @@
   "link": "https://www.liputan6.com/bisnis/read/8356142/bi-rate-naik-jadi-625-rupiah-terjaga",
   "source": "Liputan6",
   "file": "posts/202612181210-liputan6-1.jpg",
-  "status": "pending"
+  "status": "posted",
+  "igId": "18090448883707294"
  },
  {
   "at": "2026-12-18T05:10:42.598Z",
@@ -133,7 +134,8 @@
   "link": "https://www.cnbcindonesia.com/news/20261217162715-4-795162/setoran-ppn-naik-443-tanda-ekonomi-warga-ri-baik-baik-saja",
   "source": "CNBC Indonesia",
   "file": "posts/202612181210-cnbc-2.jpg",
-  "status": "pending"
+  "status": "posted",
+  "igId": "18086963393545548"
  },
  {
   "at": "2026-12-18T05:10:51.412Z",
@@ -142,7 +144,8 @@
   "link": "https://economy.okezone.com/read/2026/12/17/320/3260581/dunia-usaha-hadapi-tekanan-biaya-dan-perubahan-aturan-pajak-pada-2027",
   "source": "Okezone Economy",
   "file": "posts/202612181210-okezone-3.jpg",
-  "status": "pending"
+  "status": "posted",
+  "igId": "18065806904547961"
  },
  {
   "at": "2026-12-18T05:11:15.555Z",
@@ -151,7 +154,8 @@
   "link": "https://www.cnbcindonesia.com/news/20261218085124-8-795265/video-ecb-naikkan-suku-bunga-inflasi-eropa-masih-memanas",
   "source": "CNBC Indonesia",
   "file": "posts/202612181210-cnbc-4.jpg",
-  "status": "pending"
+  "status": "posted",
+  "igId": "18359378122281034"
  },
  {
   "at": "2026-12-18T05:11:22.600Z",
@@ -160,7 +164,8 @@
   "link": "https://www.cnbcindonesia.com/news/20261218081408-4-795257/bi-rate-naik-ke-625-cicilan-kpr-bakal-ikut-naik-ini-kata-ekonom",
   "source": "CNBC Indonesia",
   "file": "posts/202612181210-cnbc-5.jpg",
-  "status": "pending"
+  "status": "posted",
+  "igId": "18489692710112734"
  },
  {
   "at": "2026-12-18T05:11:39.952Z",
@@ -169,6 +174,7 @@
   "link": "https://finance.detik.com/berita-ekonomi-bisnis/d-8802038/sisa-2-minggu-setoran-pajak-masih-kurang-209-triliun-di-2026",
   "source": "detikFinance",
   "file": "posts/202612181210-detik-6.jpg",
-  "status": "pending"
+  "status": "posted",
+  "igId": "17946519552400221"
  }
 ]
