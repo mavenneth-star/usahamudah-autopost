@@ -116,5 +116,59 @@
   "source": "CNN Indonesia",
   "file": "posts/202612181208-cnn-1.jpg",
   "status": "draft"
+ },
+ {
+  "at": "2026-12-18T05:10:37.801Z",
+  "day": "2026-12-18",
+  "title": "BI Rate Naik Jadi 6,25%, Rupiah Terjaga",
+  "link": "https://www.liputan6.com/bisnis/read/8356142/bi-rate-naik-jadi-625-rupiah-terjaga",
+  "source": "Liputan6",
+  "file": "posts/202612181210-liputan6-1.jpg",
+  "status": "pending"
+ },
+ {
+  "at": "2026-12-18T05:10:42.598Z",
+  "day": "2026-12-18",
+  "title": "Setoran PPN Naik 44,3%, Tanda Ekonomi Warga RI Baik-Baik Saja?",
+  "link": "https://www.cnbcindonesia.com/news/20261217162715-4-795162/setoran-ppn-naik-443-tanda-ekonomi-warga-ri-baik-baik-saja",
+  "source": "CNBC Indonesia",
+  "file": "posts/202612181210-cnbc-2.jpg",
+  "status": "pending"
+ },
+ {
+  "at": "2026-12-18T05:10:51.412Z",
+  "day": "2026-12-18",
+  "title": "Dunia Usaha Hadapi Tekanan Biaya dan Perubahan Aturan Pajak pada 2027",
+  "link": "https://economy.okezone.com/read/2026/12/17/320/3260581/dunia-usaha-hadapi-tekanan-biaya-dan-perubahan-aturan-pajak-pada-2027",
+  "source": "Okezone Economy",
+  "file": "posts/202612181210-okezone-3.jpg",
+  "status": "pending"
+ },
+ {
+  "at": "2026-12-18T05:11:15.555Z",
+  "day": "2026-12-18",
+  "title": "Video: ECB Naikkan Suku Bunga, Inflasi Eropa Masih Memanas",
+  "link": "https://www.cnbcindonesia.com/news/20261218085124-8-795265/video-ecb-naikkan-suku-bunga-inflasi-eropa-masih-memanas",
+  "source": "CNBC Indonesia",
+  "file": "posts/202612181210-cnbc-4.jpg",
+  "status": "pending"
+ },
+ {
+  "at": "2026-12-18T05:11:22.600Z",
+  "day": "2026-12-18",
+  "title": "BI Rate Naik ke 6,25%, Cicilan KPR Bakal Ikut Naik? Ini Kata Ekonom",
+  "link": "https://www.cnbcindonesia.com/news/20261218081408-4-795257/bi-rate-naik-ke-625-cicilan-kpr-bakal-ikut-naik-ini-kata-ekonom",
+  "source": "CNBC Indonesia",
+  "file": "posts/202612181210-cnbc-5.jpg",
+  "status": "pending"
+ },
+ {
+  "at": "2026-12-18T05:11:39.952Z",
+  "day": "2026-12-18",
+  "title": "Sisa 2 Minggu, Setoran Pajak Masih Kurang 209 Triliun di 2026",
+  "link": "https://finance.detik.com/berita-ekonomi-bisnis/d-8802038/sisa-2-minggu-setoran-pajak-masih-kurang-209-triliun-di-2026",
+  "source": "detikFinance",
+  "file": "posts/202612181210-detik-6.jpg",
+  "status": "pending"
  }
 ]
