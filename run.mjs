@@ -100,8 +100,7 @@ for (const c of fresh.slice(0, 12)) {
       img = path.join(root, 'data/tmp/foto.jpg');
       const hit = await pickPhoto(rw.foto || [], img);
       if (hit) credit = hit.credit;
-      else if (rw.big) mode = 'grafis';
-      else { console.log('foto bebas tidak ketemu, lewati:', c.title); continue; }
+      else mode = 'grafis'; // tanpa foto bebas: kartu grafis (angka besar, atau teks saja bila tidak ada angka)
     }
     renderCard({ mode, headline: rw.headline, big: rw.big, bigLabel: rw.bigLabel, source: c.source, dateLabel, img, credit }, path.join(root, file));
     const plain = rw.headline.replace(/\*/g, '');
