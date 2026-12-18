@@ -44,14 +44,15 @@ async function rewrite(c) {
     for (let t = 0; t < 4; t++) {
       o = await fetch("https://openrouter.ai/api/v1/chat/completions", {
         method: "POST", headers: { Authorization: `Bearer ${process.env.OPENROUTER_API_KEY}`, "content-type": "application/json" },
-        body: JSON.stringify({ model, temperature: 0.7, max_tokens: 500, response_format: { type: "json_object" },
+        body: JSON.stringify({ model, temperature: 0.7, max_tokens: 1500, reasoning: { effort: "low" }, response_format: { type: "json_object" },
           messages: [{ role: "system", content: SYSTEM }, { role: "user", content: user }] }) });
       ot = await o.text();
       if (o.status !== 503 && o.status !== 429 && o.status < 500) break;
       await new Promise((r) => setTimeout(r, 8000 * (t + 1)));
     }
     if (!o.ok) throw new Error("OpenRouter " + o.status + " " + ot.slice(0, 300));
-    const txt = JSON.parse(ot).choices[0].message.content;
+    const txt = JSON.parse(ot).choices?.[0]?.message?.content;
+    if (!txt || !txt.includes("{")) throw new Error("OpenRouter jawaban kosong: " + ot.slice(0, 200));
     return JSON.parse(txt.slice(txt.indexOf("{"), txt.lastIndexOf("}") + 1));
   }
   if (process.env.GEMINI_API_KEY) {
