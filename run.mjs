@@ -48,7 +48,8 @@ async function rewrite(c) {
         body: JSON.stringify({ model, temperature: 0.7, max_tokens: 1500, reasoning: { effort: "low" }, response_format: { type: "json_object" },
           messages: [{ role: "system", content: SYSTEM }, { role: "user", content: user }] }) });
       ot = await o.text();
-      if (o.status !== 503 && o.status !== 429 && o.status < 500) break;
+      const kosong = o.ok && !JSON.parse(ot).choices?.[0]?.message?.content;
+      if (o.status !== 503 && o.status !== 429 && o.status < 500 && !kosong) break;
       await new Promise((r) => setTimeout(r, 8000 * (t + 1)));
     }
     if (!o.ok) throw new Error("OpenRouter " + o.status + " " + ot.slice(0, 300));
@@ -96,7 +97,7 @@ for (const c of fresh.slice(0, 12)) {
     const d = new Date(c.date), dateLabel = `${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
     const stamp = wib.toISOString().slice(0, 16).replace(/[-:T]/g, '');
     const file = `posts/${stamp}-${c.sourceId}-${made + 1}.jpg`;
-    let credit = 'Ilustrasi: UsahaMudah', mode = rw.mode === 'grafis' && rw.big ? 'grafis' : 'foto', img;
+    let credit = 'Ilustrasi: UsahaMudah', mode = 'foto', img; // selalu coba foto asli dulu; grafis hanya cadangan
     if (mode === 'foto') {
       img = path.join(root, 'data/tmp/foto.jpg');
       const hit = await pickPhoto(rw.foto || [], img);
