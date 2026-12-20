@@ -10,6 +10,7 @@ const MODE = process.env.POST_MODE === 'live' ? 'live' : 'draft';
 const DAILY_CAP = +(process.env.DAILY_CAP || 6), MAX_PER_RUN = +(process.env.MAX_PER_RUN || 1);
 const J = (f, d) => (existsSync(path.join(root, f)) ? JSON.parse(readFileSync(path.join(root, f), 'utf8')) : d);
 const posted = J('data/posted.json', []);
+const fotoDipakai = new Set(posted.map((p) => p.photoId).filter(Boolean));
 const wib = new Date(Date.now() + 7 * 3600e3);
 const today = wib.toISOString().slice(0, 10);
 const doneToday = posted.filter((p) => p.day === today).length;
@@ -30,7 +31,7 @@ const SYSTEM = `Kamu editor akun Instagram "UsahaMudah" (SOP & template untuk UM
 "mode":"foto" atau "grafis" (grafis bila inti berita adalah satu angka/persentase/kebijakan yang sulit difotokan),
 "big":"angka utama untuk kartu grafis, mis. 6,25% (kosong bila mode foto)","bigLabel":"label pendek angka, mis. BI-Rate",
 "ikon":"pilih SATU yang paling mewakili inti berita: uang, naik, turun, toko, belanja, kirim, pajak, bank, orang, ponsel, paket, promo",
-"foto":["3 kata kunci pencarian foto stok, campur Inggris dan Indonesia, konkret dan visual, dari spesifik ke umum"]}
+"foto":["3 kata kunci pencarian foto stok, SEMUA bahasa Inggris, 2 sampai 3 kata, berupa benda atau aktivitas konkret yang benar-benar tampak di foto (contoh: coins stack, cashier shop, warehouse boxes, bank building, tax form, clothing store). JANGAN kata abstrak (award, recovery, digital, collaboration), jangan orang berdoa, siluet, anak-anak, atau simbol agama. Urut dari paling spesifik ke paling umum"]}
 Hanya JSON.`;
 
 async function rewrite(c) {
@@ -87,7 +88,7 @@ async function rewrite(c) {
 const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'];
 mkdirSync(path.join(root, 'posts'), { recursive: true });
 mkdirSync(path.join(root, 'data/tmp'), { recursive: true });
-let made = 0;
+let made = 0; const baru = [];
 for (const c of fresh.slice(0, 12)) {
   if (made >= MAX_PER_RUN || doneToday + made >= DAILY_CAP) break;
   try {
@@ -97,18 +98,22 @@ for (const c of fresh.slice(0, 12)) {
     const d = new Date(c.date), dateLabel = `${d.getDate()} ${bulan[d.getMonth()]} ${d.getFullYear()}`;
     const stamp = wib.toISOString().slice(0, 16).replace(/[-:T]/g, '');
     const file = `posts/${stamp}-${c.sourceId}-${made + 1}.jpg`;
-    let credit = 'Ilustrasi: UsahaMudah', mode = 'foto', img; // selalu coba foto asli dulu; grafis hanya cadangan
+    let credit = 'Ilustrasi: UsahaMudah', mode = 'foto', img, photoId;
+    // tata letak bergiliran: tidak pernah sama dengan kartu sebelumnya
+    const terakhir = [...posted, ...baru].reverse().find((p) => p.layout !== undefined);
+    const layout = terakhir ? (terakhir.layout + 1) % 4 : (posted.length % 4); // selalu coba foto asli dulu; grafis hanya cadangan
     if (mode === 'foto') {
       img = path.join(root, 'data/tmp/foto.jpg');
-      const hit = await pickPhoto(rw.foto || [], img);
-      if (hit) credit = hit.credit;
+      const hit = await pickPhoto(rw.foto || [], img, fotoDipakai);
+      if (hit) { credit = hit.credit; photoId = hit.id; }
       else mode = 'grafis'; // tanpa foto bebas: kartu grafis (angka besar, atau teks saja bila tidak ada angka)
     }
-    renderCard({ mode, headline: rw.headline, big: rw.big, bigLabel: rw.bigLabel, source: c.source, dateLabel, img, credit, icon: rw.ikon }, path.join(root, file));
+    renderCard({ layout, mode, headline: rw.headline, big: rw.big, bigLabel: rw.bigLabel, source: c.source, dateLabel, img, credit, icon: rw.ikon }, path.join(root, file));
     const plain = rw.headline.replace(/\*/g, '');
     const caption = `${plain}\n\n${rw.poin}\n\nSumber berita: ${c.source}\n${c.link}\n${credit}\n\n— UsahaMudah: SOP & template usaha yang mudah.\n#UMKM #BeritaBisnis #UsahaMudah #EkonomiIndonesia #BisnisIndonesia`.slice(0, 2200);
     writeFileSync(path.join(root, file.replace('.jpg', '.txt')), caption);
-    posted.push({ at: new Date().toISOString(), day: today, title: c.title, link: c.link, source: c.source, file, status: MODE === 'live' ? 'pending' : 'draft' });
+    const entri = { at: new Date().toISOString(), day: today, title: c.title, link: c.link, source: c.source, file, layout, photoId, status: MODE === 'live' ? 'pending' : 'draft' };
+    posted.push(entri); baru.push(entri);
     made++; console.log('DIBUAT', file, '|', plain);
   } catch (e) { console.error('gagal:', c.title, e.message); }
 }
