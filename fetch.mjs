@@ -11,6 +11,14 @@ const FEEDS = [
   { id: 'okezone', name: 'Okezone Economy', url: 'https://sindikasi.okezone.com/index.php/rss/11/RSS2.0' },
   { id: 'republika', name: 'Republika', url: 'https://www.republika.co.id/rss/ekonomi' },
   { id: 'tempo', name: 'Tempo Bisnis', url: 'https://rss.tempo.co/bisnis' },
+  { id: 'antaraeko', name: 'ANTARA', url: 'https://www.antaranews.com/rss/ekonomi.xml' },
+  { id: 'antaratek', name: 'ANTARA', url: 'https://www.antaranews.com/rss/tekno.xml' },
+  { id: 'katadata', name: 'Katadata', url: 'https://katadata.co.id/rss' },
+  { id: 'cnntek', name: 'CNN Indonesia', url: 'https://www.cnnindonesia.com/teknologi/rss' },
+  { id: 'sindo', name: 'SINDOnews', url: 'https://ekbis.sindonews.com/rss' },
+  { id: 'idx', name: 'IDXChannel', url: 'https://www.idxchannel.com/rss' },
+  { id: 'jpnn', name: 'JPNN', url: 'https://www.jpnn.com/index.php?mib=rss&id=215' },
+  { id: 'dailysocial', name: 'DailySocial', url: 'https://dailysocial.id/feed' },
 ];
 
 // Kata kunci relevan untuk audiens UMKM + skor
@@ -20,9 +28,17 @@ const KEYWORDS = {
   ekspor: 2, impor: 2, 'e-commerce': 3, 'belanja online': 3, 'marketplace': 3, 'qris': 4, 'paylater': 3, fintech: 2,
   'suku bunga': 3, 'bi rate': 3, inflasi: 3, rupiah: 2, 'ekonomi': 1, 'bisnis': 1, 'ritel': 2, 'retail': 2,
   'ojk': 2, 'kemendag': 3, 'kemenkop': 3, 'bank indonesia': 2, 'subsidi': 2, 'insentif': 3, 'umrah': 0,
+  // pasar & ekonomi umum
+  ihsg: 3, saham: 2, emiten: 2, kripto: 2, bitcoin: 2, emas: 3, dolar: 3, 'kurs': 2, obligasi: 2, 'bursa': 2,
+  'pertumbuhan ekonomi': 3, 'daya beli': 4, deflasi: 3, 'phk': 3, 'bbm': 3, 'listrik': 2, 'lpg': 2, 'tarif': 2,
+  'perbankan': 2, 'kredit': 3, 'pinjaman': 2, 'properti': 2, 'otomotif': 1, 'manufaktur': 2, 'industri': 2,
+  'pariwisata': 2, 'kuliner': 3, 'fashion': 3, 'logistik': 2, 'perdagangan': 2, 'pasar': 1, 'perusahaan': 1,
+  // digital & tren
+  'kecerdasan buatan': 3, 'akal imitasi': 3, 'tiktok': 3, 'shopee': 3, 'tokopedia': 3, 'gojek': 2, 'grab': 2,
+  'digital': 1, 'brand': 2, 'pemasaran': 3, 'iklan': 2, 'tren': 2, 'gen z': 2, 'karyawan': 2, 'karier': 1,
   'startup': 2, 'konsumen': 2, 'waralaba': 3, 'franchise': 3, 'ekonomi digital': 3, 'investasi': 1, 'lapangan kerja': 2,
 };
-const BLOCK = ['saham', 'ihsg', 'kripto', 'bitcoin', 'togel', 'artis', 'gosip', 'olahraga', 'sepak bola', 'zodiak', 'ramalan'];
+const BLOCK = ['togel', 'judi', 'pembunuhan', 'pencabulan', 'sinetron', 'artis', 'gosip', 'olahraga', 'sepak bola', 'zodiak', 'ramalan'];
 
 const decode = (s = '') => s
   .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
@@ -66,7 +82,7 @@ let items = all.filter((i) => i.title && i.link && +new Date(i.date) > maxAge).m
   if (BLOCK.some((b) => hay.includes(b))) score -= 10;
   if (i.image) score += 1;
   return { ...i, score };
-}).filter((i) => i.score >= 3);
+}).filter((i) => i.score >= 2);
 
 // dedup: judul mirip (jaccard) -> simpan skor tertinggi
 items.sort((a, b) => b.score - a.score);

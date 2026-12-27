@@ -4,7 +4,7 @@
 //      DAILY_CAP (6), MAX_PER_RUN (1), FIXTURE=1 (tes lokal tanpa LLM, pakai data/rewrites.json)
 import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import path from 'node:path';
-import { root, pickPhoto, renderCard } from './lib/card.mjs';
+import { root, pickPhoto, sourcePhoto, aiPhoto, renderCard } from './lib/card.mjs';
 
 const MODE = process.env.POST_MODE === 'live' ? 'live' : 'draft';
 const DAILY_CAP = +(process.env.DAILY_CAP || 6), MAX_PER_RUN = +(process.env.MAX_PER_RUN || 1);
@@ -25,9 +25,9 @@ const recent = posted.filter((p) => Date.now() - +new Date(p.at) < 72 * 3600e3).
 const fresh = cands.filter((c) => !posted.some((p) => p.link === c.link) && !recent.some((t) => jac(t, tok(c.title)) > 0.4));
 
 const SYSTEM = `Kamu editor akun Instagram "UsahaMudah" (SOP & template untuk UMKM Indonesia). Dari satu berita (judul + ringkasan), buat JSON:
-{"relevan":bool (berguna bagi pemilik UMKM/usaha kecil? false bila gosip/politik murni/saham harian/kriminal),
+{"relevan":bool (menarik bagi pembaca media bisnis: pemilik usaha, pekerja, dan calon pengusaha; termasuk kondisi pasar, saham, emas, kurs, teknologi, dan tren konsumen. false bila gosip/politik murni/kriminal/olahraga),
 "headline":"maks 75 karakter, bahasa Indonesia santai, DITULIS ULANG dengan kata sendiri (jangan menyalin judul asli), sisipkan 1 frasa kunci/angka diapit tanda bintang *seperti ini*",
-"poin":"2 kalimat untuk caption: ringkas isi berita dengan kata sendiri + 1 saran praktis untuk pemilik usaha. Jangan menyalin kalimat sumber, jangan menambah fakta di luar ringkasan",
+"poin":"2 kalimat untuk caption: ringkas isi berita dengan kata sendiri + 1 kalimat apa artinya bagi pembaca (bukan ajakan membeli atau menjual aset). Jangan menyalin kalimat sumber, jangan menambah fakta di luar ringkasan",
 "mode":"foto" atau "grafis" (grafis bila inti berita adalah satu angka/persentase/kebijakan yang sulit difotokan),
 "big":"angka utama untuk kartu grafis, mis. 6,25% (kosong bila mode foto)","bigLabel":"label pendek angka, mis. BI-Rate",
 "ikon":"pilih SATU yang paling mewakili inti berita: uang, naik, turun, toko, belanja, kirim, pajak, bank, orang, ponsel, paket, promo",
@@ -89,6 +89,9 @@ const bulan = ['Jan', 'Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul', 'Agu', 'Sep', 'O
 mkdirSync(path.join(root, 'posts'), { recursive: true });
 mkdirSync(path.join(root, 'data/tmp'), { recursive: true });
 let made = 0; const baru = [];
+// Maks gambar AI per bulan: 140 x US$0,007 = di bawah US$1
+let aiUsed = posted.filter((p) => p.ai && p.day.slice(0, 7) === today.slice(0, 7)).length;
+const AI_MAX = +(process.env.AI_MAX_PER_MONTH || 140);
 for (const c of fresh.slice(0, 12)) {
   if (made >= MAX_PER_RUN || doneToday + made >= DAILY_CAP) break;
   try {
@@ -104,7 +107,8 @@ for (const c of fresh.slice(0, 12)) {
     const layout = terakhir ? (terakhir.layout + 1) % 4 : (posted.length % 4); // selalu coba foto asli dulu; grafis hanya cadangan
     if (mode === 'foto') {
       img = path.join(root, 'data/tmp/foto.jpg');
-      const hit = await pickPhoto(rw.foto || [], img, fotoDipakai);
+      const hit = (await sourcePhoto(c, img)) || (await pickPhoto(rw.foto || [], img, fotoDipakai)) || (aiUsed < AI_MAX && await aiPhoto(rw.foto || [], img).catch((e) => (console.log(e.message), null)));
+      if (hit?.license === 'AI') aiUsed++;
       if (hit) { credit = hit.credit; photoId = hit.id; }
       else mode = 'grafis'; // tanpa foto bebas: kartu grafis (angka besar, atau teks saja bila tidak ada angka)
     }
@@ -112,7 +116,7 @@ for (const c of fresh.slice(0, 12)) {
     const plain = rw.headline.replace(/\*/g, '');
     const caption = `${plain}\n\n${rw.poin}\n\nSumber berita: ${c.source}\n${c.link}\n${credit}\n\n— UsahaMudah: SOP & template usaha yang mudah.\n#UMKM #BeritaBisnis #UsahaMudah #EkonomiIndonesia #BisnisIndonesia`.slice(0, 2200);
     writeFileSync(path.join(root, file.replace('.jpg', '.txt')), caption);
-    const entri = { at: new Date().toISOString(), day: today, title: c.title, link: c.link, source: c.source, file, layout, photoId, status: MODE === 'live' ? 'pending' : 'draft' };
+    const entri = { at: new Date().toISOString(), day: today, title: c.title, link: c.link, source: c.source, file, layout, photoId, ai: credit.startsWith('Ilustrasi AI'), status: MODE === 'live' ? 'pending' : 'draft' };
     posted.push(entri); baru.push(entri);
     made++; console.log('DIBUAT', file, '|', plain);
   } catch (e) { console.error('gagal:', c.title, e.message); }
