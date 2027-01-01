@@ -1,0 +1,13 @@
+name: cek-lunas
+on:
+  schedule: # tiap 15 menit; GitHub kadang terlambat beberapa menit
+    - cron: '7,22,37,52 * * * *'
+  workflow_dispatch:
+permissions: {}
+jobs:
+  cek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Minta UsahaMudah mengecek pesanan lunas
+        run: curl -fsS -X POST --max-time 90 --retry 2 https://usahamudah.my.id/api/cek-lunas
